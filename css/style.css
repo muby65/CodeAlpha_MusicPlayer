@@ -1,0 +1,287 @@
+@font-face {
+  font-family: "Bricolage";
+  src: url("../fonts/bricolage.woff2") format("woff2");
+  font-weight: 200 800; /* one file covers all these weights */
+  font-display: swap;
+}
+
+/* Design tokens */
+:root {
+  --page: #15122b;
+  --card: #201c3d;
+  --text: #f4f1ff;
+  --muted: #a9a4c7;
+  --accent: #ff8a65; /* JS will change this per track */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  padding: 1rem;
+  font-family: "Bricolage", system-ui, sans-serif;
+  background: var(--page);
+  color: var(--text);
+}
+
+.app {
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.player,
+.playlist {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 1.5rem;
+}
+
+.playlist {
+  margin-top: 1rem;
+}
+
+/* The sleeve */
+.cover {
+  width: min(100%, 260px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  border-radius: 16px;
+  transition: background-color 0.4s;
+}
+
+/* The vinyl: top layer is the centre label, bottom layer the grooves */
+.record {
+  width: 84%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, var(--card) 0 5%, var(--accent) 6% 34%, transparent 35%),
+    repeating-radial-gradient(circle, #0d0b1a 0 3px, #2a2647 3px 4px);
+}
+
+.track-info {
+  margin-block: 1.25rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.track-info p {
+  color: var(--muted);
+}
+
+h2 {
+  font-size: 1.125rem;
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Sliders: keep the native control, just recolour it */
+:root {
+  color-scheme: dark; /* dark versions of built-in controls */
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 24px; /* easy to tap */
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.times {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums; /* digits don't jiggle */
+}
+
+/* Buttons */
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-block: 0.75rem 1.25rem;
+}
+
+.controls button {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+/* Play is the main action, so it's bigger and coloured */
+#play {
+  width: 64px;
+  height: 64px;
+  background: var(--accent);
+  color: var(--page);
+}
+
+.controls svg {
+  width: 28px;
+  height: 28px;
+  fill: currentColor; /* icon takes the button's text colour */
+}
+
+/* Show only one icon; JS will toggle .is-playing */
+.controls .icon-pause,
+#play.is-playing .icon-play {
+  display: none;
+}
+
+#play.is-playing .icon-pause {
+  display: block;
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--muted);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 3px;
+}
+
+/* Hover only on devices with a real pointer */
+@media (hover: hover) {
+  .controls button:hover {
+    background: #2f2a57;
+  }
+
+  .controls #play:hover {
+    background: var(--accent);
+    filter: brightness(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+}
+
+/* Tablet and desktop */
+@media (min-width: 768px) {
+  body {
+    display: grid;
+    place-items: center; /* centres the app both ways */
+    padding: 2rem;
+  }
+
+  .app {
+    width: 100%; /* stops the grid item shrinking to its content */
+    max-width: 760px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .playlist {
+    margin-top: 0; /* the gap handles spacing now */
+  }
+}
+
+/* Playlist */
+.playlist ol {
+  list-style: none;
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.playlist button {
+  width: 100%;
+  display: grid;
+  padding: 0.75rem 1rem;
+  font: inherit; /* buttons don't use the page font by default */
+  text-align: left;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  border-left: 4px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.playlist button span:last-child {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (hover: hover) {
+  .playlist button:hover {
+    background: #29254a;
+  }
+}
+
+/* Keep this after the hover rule so the current song stays highlighted */
+.playlist button[aria-current="true"] {
+  background: #2f2a57;
+  border-left-color: var(--accent);
+}
+
+/* Spinning record */
+.record {
+  position: relative; /* anchors the label mark */
+  animation: spin 3s linear infinite;
+  animation-play-state: paused;
+}
+
+/* A small line on the label so the rotation is visible */
+.record::after {
+  content: "";
+  position: absolute;
+  top: 39%;
+  left: 43%;
+  width: 14%;
+  height: 3%;
+  border-radius: 4px;
+  background: var(--card);
+}
+
+.player.is-playing .record {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Respect users who've asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  .record {
+    animation: none;
+  }
+}

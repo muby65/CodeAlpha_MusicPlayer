@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible music player built with HTML, CSS and JavaScript.">
+  <title>Record Sleeve | Music Player</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Social share preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Record Sleeve | Music Player">
+  <meta property="og:description" content="Accessible music player built with HTML, CSS and JavaScript.">
+  <meta property="og:url" content="https://muby65.github.io/CodeAlpha_MusicPlayer/">
+  <meta property="og:image" content="https://muby65.github.io/CodeAlpha_MusicPlayer/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <!-- Left side on desktop: the current song -->
+    <section class="player" aria-label="Music player">
+      <div class="cover" aria-hidden="true">
+        <div class="record"></div>
+      </div>
+
+      <div class="track-info" aria-live="polite">
+        <h1 id="title">Firefly Stream</h1>
+        <p id="artist">Blue Lava</p>
+      </div>
+
+      <div class="progress">
+        <label for="seek" class="visually-hidden">Seek</label>
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+        <div class="times">
+          <span id="current-time">0:00</span>
+          <span id="duration">0:00</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button type="button" id="prev" aria-label="Previous track">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+        </button>
+        <button type="button" id="play" aria-label="Play">
+          <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+        </button>
+        <button type="button" id="next" aria-label="Next track">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5l11 7-11 7z"/></svg>
+        </button>
+      </div>
+
+      <div class="volume">
+        <label for="volume">Volume</label>
+        <input type="range" id="volume" min="0" max="1" value="0.8" step="0.05">
+      </div>
+    </section>
+
+    <!-- Right side on desktop: filled in by JavaScript -->
+    <section class="playlist" aria-labelledby="playlist-heading">
+      <h2 id="playlist-heading">Playlist</h2>
+      <ol id="playlist"></ol>
+    </section>
+  </main>
+
+  <audio id="audio" src="audio/track-1.m4a" preload="metadata"></audio>
+</body>
+</html>
