@@ -114,18 +114,22 @@ function setVolume() {
   volumeSlider.setAttribute("aria-valuetext", `${Math.round(audio.volume * 100)}%`);
 }
 
-// iPhones ignore volume changes from JavaScript (users use the side buttons)
-function canChangeVolume() {
+// iPhones don't let websites change the volume, so hide the slider there
+function checkVolumeSupport() {
   const probe = new Audio();
   probe.volume = 0.5;
-  return probe.volume === 0.5;
+
+  // Wait a moment, then see if the value really stuck
+  setTimeout(() => {
+    if (probe.volume === 0.5) {
+      setVolume();
+    } else {
+      volumeBox.remove();
+    }
+  }, 100);
 }
 
-if (canChangeVolume()) {
-  setVolume(); // apply the slider's starting value
-} else {
-  volumeBox.remove(); // don't show a control that does nothing
-}
+checkVolumeSupport();
 
 /* ---------- Playlist and autoplay ---------- */
 
